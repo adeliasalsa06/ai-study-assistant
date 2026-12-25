@@ -10,7 +10,7 @@ import {
 import { PdfUploader } from "@/components/PdfUploader";
 import { QuizTab } from "@/components/QuizTab";
 import { SummaryChatTab } from "@/components/SummaryChatTab";
-import { askQuestion, generateQuiz, uploadPdf } from "@/lib/api";
+import { API_BASE_URL, askQuestion, generateQuiz, uploadPdf } from "@/lib/api";
 import type { ChatMessage, QuizQuestion } from "@/types/study";
 
 type ActiveTab = "summary-chat" | "quiz";
@@ -218,7 +218,7 @@ export default function HomePage() {
           {hasDocument && (
             <div className="hidden items-center gap-1.5 text-xs text-slate-500 md:flex">
               <BookOpen className="h-3.5 w-3.5 text-indigo-500" />
-              <span>Terhubung ke backend http://127.0.0.1:8000</span>
+              <span>Terhubung ke backend {API_BASE_URL}</span>
             </div>
           )}
         </div>
