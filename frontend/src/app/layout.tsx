@@ -20,7 +20,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id" className={plusJakarta.variable}>
-      <body className="min-h-screen font-sans">{children}</body>
+      <body className="min-h-screen bg-[#FFFDF7] font-sans text-black">
+        {children}
+      </body>
     </html>
   );
 }

@@ -54,14 +54,14 @@ export function SummaryChatTab({
 
   if (!hasDocument) {
     return (
-      <div className="flex flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white px-6 py-16 text-center shadow-sm">
-        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
+      <div className="flex flex-col items-center justify-center border-2 border-black bg-white px-6 py-16 text-center shadow-[6px_6px_0px_0px_#000]">
+        <div className="flex h-14 w-14 items-center justify-center border-2 border-black bg-[#FFDE59] text-black shadow-[4px_4px_0px_0px_#000]">
           <BookOpen className="h-7 w-7" />
         </div>
-        <h3 className="mt-4 text-base font-semibold text-slate-900">
+        <h3 className="mt-5 text-lg font-extrabold uppercase tracking-tight text-black">
           Belum Ada Materi PDF yang Diunggah
         </h3>
-        <p className="mt-1.5 max-w-md text-sm text-slate-500">
+        <p className="mt-2 max-w-md text-sm font-medium text-neutral-700">
           Unggah file PDF pada area di atas untuk melihat ringkasan materi otomatis
           dan mulai berdiskusi dengan AI Tutor.
         </p>
@@ -72,17 +72,17 @@ export function SummaryChatTab({
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
       {/* Kolom Ringkasan Materi */}
-      <div className="flex flex-col rounded-2xl border border-slate-200/90 bg-white shadow-sm lg:col-span-5">
-        <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
+      <div className="flex flex-col border-2 border-black bg-white shadow-[6px_6px_0px_0px_#000] lg:col-span-5">
+        <div className="flex items-center justify-between border-b-2 border-black bg-[#FFDE59] px-5 py-4">
+          <div className="flex items-center gap-3">
+            <div className="flex h-9 w-9 items-center justify-center border-2 border-black bg-white text-black shadow-[2px_2px_0px_0px_#000]">
               <Sparkles className="h-4 w-4" />
             </div>
             <div>
-              <h2 className="text-sm font-bold text-slate-900">
+              <h2 className="text-sm font-extrabold uppercase tracking-wide text-black">
                 Ringkasan Materi
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs font-bold text-black/80">
                 Poin-poin inti hasil ekstraksi PDF
               </p>
             </div>
@@ -95,43 +95,43 @@ export function SummaryChatTab({
       </div>
 
       {/* Kolom Chat Interaktif */}
-      <div className="flex h-[600px] flex-col rounded-2xl border border-slate-200/90 bg-white shadow-sm lg:col-span-7">
-        <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-violet-50 text-violet-600">
+      <div className="flex h-[600px] flex-col border-2 border-black bg-white shadow-[6px_6px_0px_0px_#000] lg:col-span-7">
+        <div className="flex items-center justify-between border-b-2 border-black bg-[#60A5FA] px-5 py-4">
+          <div className="flex items-center gap-3">
+            <div className="flex h-9 w-9 items-center justify-center border-2 border-black bg-white text-black shadow-[2px_2px_0px_0px_#000]">
               <MessageSquare className="h-4 w-4" />
             </div>
             <div>
-              <h2 className="text-sm font-bold text-slate-900">
+              <h2 className="text-sm font-extrabold uppercase tracking-wide text-black">
                 Tanya Jawab Materi (AI Tutor)
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs font-bold text-black/85">
                 Jawaban akurat berdasarkan isi PDF beserta referensi halaman
               </p>
             </div>
           </div>
         </div>
 
-        <div className="custom-scrollbar flex-1 space-y-4 overflow-y-auto bg-slate-50/50 px-5 py-4">
+        <div className="custom-scrollbar flex-1 space-y-4 overflow-y-auto bg-[#F4F4F0] px-5 py-4">
           {messages.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center text-center">
-              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-indigo-600 shadow-sm ring-1 ring-slate-200">
-                <Bot className="h-5 w-5" />
+              <div className="flex h-12 w-12 items-center justify-center border-2 border-black bg-[#FF90E8] text-black shadow-[3px_3px_0px_0px_#000]">
+                <Bot className="h-6 w-6" />
               </div>
-              <p className="mt-3 text-sm font-semibold text-slate-800">
-                Tanyakan apa saja tentang isi dokumen
+              <p className="mt-4 text-sm font-extrabold uppercase tracking-wide text-black">
+                Tanyakan Apa Saja Tentang Isi Dokumen
               </p>
-              <p className="mt-1 max-w-sm text-xs text-slate-500">
+              <p className="mt-1 max-w-sm text-xs font-semibold text-neutral-700">
                 AI hanya menjawab berdasarkan teks PDF dan menyertakan nomor halaman referensi.
               </p>
-              <div className="mt-4 flex flex-wrap justify-center gap-2">
+              <div className="mt-5 flex flex-wrap justify-center gap-2.5">
                 {SUGGESTED_QUESTIONS.map((suggestion) => (
                   <button
                     key={suggestion}
                     type="button"
                     disabled={isSendingChat}
                     onClick={() => void onSendQuestion(suggestion)}
-                    className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"
+                    className="border-2 border-black bg-white px-3 py-1.5 text-xs font-bold text-black shadow-[3px_3px_0px_0px_#000] transition-all hover:bg-[#FFDE59] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {suggestion}
                   </button>
@@ -149,10 +149,10 @@ export function SummaryChatTab({
                   }`}
                 >
                   <div
-                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center border-2 border-black shadow-[2px_2px_0px_0px_#000] ${
                       isUser
-                        ? "bg-indigo-600 text-white"
-                        : "bg-white text-violet-600 shadow-sm ring-1 ring-slate-200"
+                        ? "bg-[#FFDE59] text-black"
+                        : "bg-[#FF90E8] text-black"
                     }`}
                   >
                     {isUser ? (
@@ -163,10 +163,10 @@ export function SummaryChatTab({
                   </div>
 
                   <div
-                    className={`max-w-[82%] rounded-2xl px-4 py-3 text-sm shadow-sm ${
+                    className={`max-w-[82%] border-2 border-black px-4 py-3 text-sm shadow-[4px_4px_0px_0px_#000] ${
                       isUser
-                        ? "rounded-tr-sm bg-indigo-600 text-white"
-                        : "rounded-tl-sm border border-slate-200/80 bg-white text-slate-700"
+                        ? "bg-[#FFDE59] font-bold text-black"
+                        : "bg-white text-black"
                     }`}
                   >
                     {isUser ? (
@@ -182,11 +182,11 @@ export function SummaryChatTab({
 
           {isSendingChat && (
             <div className="flex items-start gap-3">
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-violet-600 shadow-sm ring-1 ring-slate-200">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center border-2 border-black bg-[#FF90E8] text-black shadow-[2px_2px_0px_0px_#000]">
                 <Bot className="h-4 w-4" />
               </div>
-              <div className="flex items-center gap-2 rounded-2xl rounded-tl-sm border border-slate-200/80 bg-white px-4 py-3 text-sm text-slate-500 shadow-sm">
-                <Loader2 className="h-4 w-4 animate-spin text-indigo-600" />
+              <div className="flex items-center gap-2 border-2 border-black bg-white px-4 py-3 text-sm font-bold text-black shadow-[4px_4px_0px_0px_#000]">
+                <Loader2 className="h-4 w-4 animate-spin text-black" />
                 <span>Mencari jawaban di dalam dokumen...</span>
               </div>
             </div>
@@ -196,14 +196,14 @@ export function SummaryChatTab({
         </div>
 
         {chatError && (
-          <div className="border-t border-rose-100 bg-rose-50 px-5 py-2 text-xs text-rose-700">
+          <div className="border-t-2 border-black bg-[#FF6B6B] px-5 py-2.5 text-xs font-bold text-black">
             {chatError}
           </div>
         )}
 
         <form
           onSubmit={handleSubmit}
-          className="flex items-center gap-2 border-t border-slate-100 bg-white px-4 py-3"
+          className="flex items-center gap-3 border-t-2 border-black bg-white px-4 py-3"
         >
           <input
             type="text"
@@ -211,12 +211,12 @@ export function SummaryChatTab({
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ketik pertanyaan seputar materi PDF..."
             disabled={isSendingChat}
-            className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-100"
+            className="flex-1 border-2 border-black bg-[#FFFDF7] px-4 py-2.5 text-sm font-semibold text-black shadow-[3px_3px_0px_0px_#000] placeholder:font-medium placeholder:text-neutral-500 focus:bg-white focus:outline-none"
           />
           <button
             type="submit"
             disabled={!input.trim() || isSendingChat}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+            className="inline-flex items-center gap-1.5 border-2 border-black bg-[#A3E635] px-4 py-2.5 text-sm font-extrabold uppercase tracking-wide text-black shadow-[4px_4px_0px_0px_#000] transition-all hover:bg-[#84CC16] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:cursor-not-allowed disabled:bg-neutral-300 disabled:shadow-none"
           >
             <Send className="h-4 w-4" />
             <span className="hidden sm:inline">Kirim</span>

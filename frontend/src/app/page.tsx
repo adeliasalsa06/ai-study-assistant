@@ -131,19 +131,19 @@ export default function HomePage() {
   const hasDocument = Boolean(uploadedFile && summary);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 via-slate-50 to-indigo-50/40">
+    <div className="min-h-screen bg-[#FFFDF7] text-black">
       {/* Top Navbar */}
-      <header className="sticky top-0 z-20 border-b border-slate-200/80 bg-white/85 backdrop-blur-md">
+      <header className="sticky top-0 z-20 border-b-4 border-black bg-white">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-sm shadow-indigo-200">
-              <GraduationCap className="h-5 w-5" />
+            <div className="flex h-11 w-11 items-center justify-center border-2 border-black bg-[#FFDE59] text-black shadow-[3px_3px_0px_0px_#000]">
+              <GraduationCap className="h-6 w-6" />
             </div>
             <div>
-              <h1 className="text-base font-bold tracking-tight text-slate-900 sm:text-lg">
+              <h1 className="text-base font-black uppercase tracking-tight text-black sm:text-lg">
                 AI Study Assistant & Quiz Generator
               </h1>
-              <p className="hidden text-xs text-slate-500 sm:block">
+              <p className="hidden text-xs font-bold text-neutral-700 sm:block">
                 Ringkasan otomatis, tanya jawab kontekstual, dan latihan kuis dari PDF
               </p>
             </div>
@@ -151,15 +151,15 @@ export default function HomePage() {
 
           <div className="flex items-center gap-2">
             <span
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium ${
+              className={`inline-flex items-center gap-2 border-2 border-black px-3 py-1 text-xs font-extrabold uppercase tracking-wide shadow-[3px_3px_0px_0px_#000] ${
                 hasDocument
-                  ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200"
-                  : "bg-slate-100 text-slate-600 ring-1 ring-slate-200"
+                  ? "bg-[#A3E635] text-black"
+                  : "bg-[#F4F4F0] text-black"
               }`}
             >
               <span
-                className={`h-2 w-2 rounded-full ${
-                  hasDocument ? "bg-emerald-500" : "bg-slate-400"
+                className={`h-2.5 w-2.5 border border-black ${
+                  hasDocument ? "bg-black" : "bg-[#FF90E8]"
                 }`}
               />
               {hasDocument ? "PDF Siap Dipelajari" : "Menunggu PDF"}
@@ -182,17 +182,17 @@ export default function HomePage() {
           <div
             role="tablist"
             aria-label="Fitur Belajar"
-            className="inline-flex w-full rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm sm:w-auto"
+            className="inline-flex w-full gap-3 sm:w-auto"
           >
             <button
               type="button"
               role="tab"
               aria-selected={activeTab === "summary-chat"}
               onClick={() => setActiveTab("summary-chat")}
-              className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition sm:flex-initial ${
+              className={`flex flex-1 items-center justify-center gap-2 border-2 border-black px-4 py-2.5 text-sm font-extrabold uppercase tracking-wide shadow-[4px_4px_0px_0px_#000] transition-all active:translate-x-[2px] active:translate-y-[2px] active:shadow-none sm:flex-initial ${
                 activeTab === "summary-chat"
-                  ? "bg-indigo-600 text-white shadow-sm"
-                  : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                  ? "bg-[#FFDE59] text-black"
+                  : "bg-white text-black hover:bg-[#F4F4F0]"
               }`}
             >
               <MessageSquareText className="h-4 w-4" />
@@ -204,10 +204,10 @@ export default function HomePage() {
               role="tab"
               aria-selected={activeTab === "quiz"}
               onClick={() => setActiveTab("quiz")}
-              className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition sm:flex-initial ${
+              className={`flex flex-1 items-center justify-center gap-2 border-2 border-black px-4 py-2.5 text-sm font-extrabold uppercase tracking-wide shadow-[4px_4px_0px_0px_#000] transition-all active:translate-x-[2px] active:translate-y-[2px] active:shadow-none sm:flex-initial ${
                 activeTab === "quiz"
-                  ? "bg-indigo-600 text-white shadow-sm"
-                  : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                  ? "bg-[#60A5FA] text-black"
+                  : "bg-white text-black hover:bg-[#F4F4F0]"
               }`}
             >
               <HelpCircle className="h-4 w-4" />
@@ -216,9 +216,9 @@ export default function HomePage() {
           </div>
 
           {hasDocument && (
-            <div className="hidden items-center gap-1.5 text-xs text-slate-500 md:flex">
-              <BookOpen className="h-3.5 w-3.5 text-indigo-500" />
-              <span>Terhubung ke backend {API_BASE_URL}</span>
+            <div className="hidden items-center gap-1.5 border-2 border-black bg-[#F4F4F0] px-3 py-1.5 text-xs font-bold text-black shadow-[3px_3px_0px_0px_#000] md:flex">
+              <BookOpen className="h-3.5 w-3.5 text-black" />
+              <span>Backend: {API_BASE_URL}</span>
             </div>
           )}
         </div>

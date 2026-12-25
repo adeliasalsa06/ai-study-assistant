@@ -55,7 +55,7 @@ export function PdfUploader({
   const displayError = localError || error;
 
   return (
-    <section aria-label="Unggah PDF Materi" className="space-y-3">
+    <section aria-label="Unggah PDF Materi" className="space-y-4">
       <div
         role="button"
         tabIndex={0}
@@ -75,12 +75,12 @@ export function PdfUploader({
           setIsDragging(false);
         }}
         onDrop={handleDrop}
-        className={`relative flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-8 text-center transition-all duration-200 ${
+        className={`relative flex cursor-pointer flex-col items-center justify-center rounded-none border-4 border-black px-6 py-8 text-center transition-all duration-150 ${
           isUploading
-            ? "cursor-wait border-indigo-300 bg-indigo-50/60"
+            ? "cursor-wait bg-[#7DF9FF] shadow-[6px_6px_0px_0px_#000]"
             : isDragging
-              ? "scale-[1.01] border-indigo-500 bg-indigo-50/80 shadow-md shadow-indigo-100"
-              : "border-slate-300 bg-white hover:border-indigo-400 hover:bg-slate-50/80"
+              ? "translate-x-[2px] translate-y-[2px] bg-[#FFDE59] shadow-[2px_2px_0px_0px_#000]"
+              : "bg-white shadow-[6px_6px_0px_0px_#000] hover:-translate-x-[2px] hover:-translate-y-[2px] hover:bg-[#F4F4F0] hover:shadow-[8px_8px_0px_0px_#000]"
         }`}
       >
         <input
@@ -98,14 +98,14 @@ export function PdfUploader({
 
         {isUploading ? (
           <div className="flex flex-col items-center gap-3 py-2">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-indigo-100 text-indigo-600">
-              <Loader2 className="h-6 w-6 animate-spin" />
+            <div className="flex h-14 w-14 items-center justify-center border-2 border-black bg-[#FFDE59] text-black shadow-[4px_4px_0px_0px_#000]">
+              <Loader2 className="h-7 w-7 animate-spin" />
             </div>
             <div>
-              <p className="text-sm font-semibold text-indigo-900">
-                Sedang mengunggah & meringkas materi PDF...
+              <p className="text-base font-extrabold uppercase tracking-tight text-black">
+                Sedang Mengunggah & Meringkas Materi PDF...
               </p>
-              <p className="mt-1 text-xs text-indigo-700/80">
+              <p className="mt-1 text-xs font-bold text-black/80">
                 AI sedang mengekstrak teks tiap halaman dan menyusun poin ringkasan.
               </p>
             </div>
@@ -113,22 +113,22 @@ export function PdfUploader({
         ) : (
           <div className="flex flex-col items-center gap-3">
             <div
-              className={`flex h-12 w-12 items-center justify-center rounded-2xl transition-colors ${
+              className={`flex h-14 w-14 items-center justify-center border-2 border-black shadow-[4px_4px_0px_0px_#000] transition-colors ${
                 isDragging
-                  ? "bg-indigo-600 text-white"
-                  : "bg-indigo-50 text-indigo-600"
+                  ? "bg-black text-[#FFDE59]"
+                  : "bg-[#FFDE59] text-black"
               }`}
             >
-              <UploadCloud className="h-6 w-6" />
+              <UploadCloud className="h-7 w-7" />
             </div>
             <div>
-              <p className="text-sm font-semibold text-slate-800 sm:text-base">
-                Seret & lepas file PDF di sini, atau{" "}
-                <span className="text-indigo-600 underline decoration-indigo-300 underline-offset-4">
-                  pilih dari perangkat
+              <p className="text-sm font-extrabold text-black sm:text-base">
+                SERET & LEPAS FILE PDF DI SINI, ATAU{" "}
+                <span className="inline-block border-2 border-black bg-[#60A5FA] px-2 py-0.5 text-black shadow-[2px_2px_0px_0px_#000]">
+                  PILIH FILE
                 </span>
               </p>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-2 text-xs font-bold text-neutral-700">
                 Mendukung dokumen materi kuliah, modul, atau e-book berformat .pdf
               </p>
             </div>
@@ -137,24 +137,26 @@ export function PdfUploader({
       </div>
 
       {uploadedFile && !isUploading && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50/80 px-4 py-2.5 text-sm text-emerald-900">
-          <div className="flex items-center gap-2.5">
-            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
-            <span className="font-medium">Dokumen aktif:</span>
-            <span className="inline-flex items-center gap-1.5 rounded-md bg-white px-2 py-0.5 text-xs font-semibold text-slate-800 shadow-sm ring-1 ring-emerald-200">
-              <FileText className="h-3.5 w-3.5 text-indigo-600" />
+        <div className="flex flex-wrap items-center justify-between gap-3 border-2 border-black bg-[#A3E635] px-4 py-3 text-sm font-bold text-black shadow-[4px_4px_0px_0px_#000]">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <CheckCircle2 className="h-5 w-5 shrink-0 text-black" />
+            <span className="font-extrabold uppercase tracking-wide">
+              Dokumen Aktif:
+            </span>
+            <span className="inline-flex items-center gap-1.5 border-2 border-black bg-white px-2.5 py-0.5 text-xs font-extrabold text-black shadow-[2px_2px_0px_0px_#000]">
+              <FileText className="h-3.5 w-3.5 text-black" />
               {uploadedFile.filename}
             </span>
           </div>
-          <span className="text-xs font-medium text-emerald-700">
-            {uploadedFile.totalPages} halaman terekstrak
+          <span className="border-2 border-black bg-[#FFDE59] px-2.5 py-0.5 text-xs font-extrabold text-black">
+            {uploadedFile.totalPages} HALAMAN TEREKSTRAK
           </span>
         </div>
       )}
 
       {displayError && (
-        <div className="flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
+        <div className="flex items-start gap-2.5 border-2 border-black bg-[#FF6B6B] px-4 py-3 text-sm font-bold text-black shadow-[4px_4px_0px_0px_#000]">
+          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-black" />
           <span>{displayError}</span>
         </div>
       )}

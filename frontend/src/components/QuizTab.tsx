@@ -40,14 +40,14 @@ export function QuizTab({
 }: QuizTabProps) {
   if (!hasDocument) {
     return (
-      <div className="flex flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white px-6 py-16 text-center shadow-sm">
-        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
+      <div className="flex flex-col items-center justify-center border-2 border-black bg-white px-6 py-16 text-center shadow-[6px_6px_0px_0px_#000]">
+        <div className="flex h-14 w-14 items-center justify-center border-2 border-black bg-[#FF90E8] text-black shadow-[4px_4px_0px_0px_#000]">
           <HelpCircle className="h-7 w-7" />
         </div>
-        <h3 className="mt-4 text-base font-semibold text-slate-900">
+        <h3 className="mt-5 text-lg font-extrabold uppercase tracking-tight text-black">
           Belum Ada Materi untuk Kuis
         </h3>
-        <p className="mt-1.5 max-w-md text-sm text-slate-500">
+        <p className="mt-2 max-w-md text-sm font-medium text-neutral-700">
           Unggah file PDF terlebih dahulu agar AI dapat membuat 5 soal pilihan
           ganda otomatis sesuai isi dokumen.
         </p>
@@ -66,12 +66,12 @@ export function QuizTab({
   return (
     <div className="space-y-6">
       {/* Header Aksi Kuis */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-2 border-black bg-white px-5 py-4 shadow-[6px_6px_0px_0px_#000]">
         <div>
-          <h2 className="text-base font-bold text-slate-900">
+          <h2 className="text-base font-extrabold uppercase tracking-wide text-black">
             Kuis Pilihan Ganda Otomatis
           </h2>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs font-semibold text-neutral-700">
             Uji pemahamanmu dengan 5 soal yang dihasilkan langsung dari materi PDF.
           </p>
         </div>
@@ -80,7 +80,7 @@ export function QuizTab({
           type="button"
           disabled={isGenerating}
           onClick={() => void onGenerateQuiz()}
-          className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-wait disabled:bg-indigo-400"
+          className="inline-flex items-center gap-2 border-2 border-black bg-[#FFDE59] px-4 py-2.5 text-sm font-extrabold uppercase tracking-wide text-black shadow-[4px_4px_0px_0px_#000] transition-all hover:bg-[#FCD34D] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:cursor-wait disabled:bg-neutral-200 disabled:shadow-none"
         >
           {isGenerating ? (
             <>
@@ -102,31 +102,35 @@ export function QuizTab({
       </div>
 
       {quizError && (
-        <div className="flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
+        <div className="flex items-start gap-2.5 border-2 border-black bg-[#FF6B6B] px-4 py-3 text-sm font-bold text-black shadow-[4px_4px_0px_0px_#000]">
+          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-black" />
           <span>{quizError}</span>
         </div>
       )}
 
       {isGenerating && (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white px-6 py-16 text-center shadow-sm">
-          <Loader2 className="h-8 w-8 animate-spin text-indigo-600" />
-          <p className="mt-3 text-sm font-semibold text-slate-800">
-            Sedang menyusun 5 soal pilihan ganda...
+        <div className="flex flex-col items-center justify-center border-2 border-black bg-[#7DF9FF] px-6 py-16 text-center shadow-[6px_6px_0px_0px_#000]">
+          <div className="flex h-12 w-12 items-center justify-center border-2 border-black bg-white shadow-[3px_3px_0px_0px_#000]">
+            <Loader2 className="h-6 w-6 animate-spin text-black" />
+          </div>
+          <p className="mt-4 text-base font-extrabold uppercase tracking-wide text-black">
+            Sedang Menyusun 5 Soal Pilihan Ganda...
           </p>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs font-bold text-black/80">
             Mohon tunggu sebentar, AI sedang menyiapkan soal beserta pembahasannya.
           </p>
         </div>
       )}
 
       {!isGenerating && questions.length === 0 && (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white/70 px-6 py-14 text-center">
-          <ClipboardCheck className="h-10 w-10 text-indigo-400" />
-          <p className="mt-3 text-sm font-semibold text-slate-800">
-            Siap menguji pemahamanmu?
+        <div className="flex flex-col items-center justify-center border-2 border-dashed border-black bg-[#F4F4F0] px-6 py-14 text-center shadow-[4px_4px_0px_0px_#000]">
+          <div className="flex h-12 w-12 items-center justify-center border-2 border-black bg-[#FFDE59] shadow-[3px_3px_0px_0px_#000]">
+            <ClipboardCheck className="h-6 w-6 text-black" />
+          </div>
+          <p className="mt-4 text-sm font-extrabold uppercase tracking-wide text-black">
+            Siap Menguji Pemahamanmu?
           </p>
-          <p className="mt-1 max-w-md text-xs text-slate-500">
+          <p className="mt-1 max-w-md text-xs font-semibold text-neutral-700">
             Klik tombol &ldquo;Buat Kuis Sekarang&rdquo; di atas untuk membuat 5
             soal latihan dari dokumen PDF yang sedang aktif.
           </p>
@@ -136,31 +140,23 @@ export function QuizTab({
       {/* Banner Skor Setelah Submit */}
       {!isGenerating && isSubmitted && totalQuestions > 0 && (
         <div
-          className={`flex flex-wrap items-center justify-between gap-4 rounded-2xl border px-6 py-5 shadow-sm ${
+          className={`flex flex-wrap items-center justify-between gap-4 border-4 border-black px-6 py-5 shadow-[6px_6px_0px_0px_#000] ${
             scorePercent >= 80
-              ? "border-emerald-200 bg-emerald-50 text-emerald-950"
+              ? "bg-[#A3E635]"
               : scorePercent >= 60
-                ? "border-amber-200 bg-amber-50 text-amber-950"
-                : "border-rose-200 bg-rose-50 text-rose-950"
+                ? "bg-[#FFDE59]"
+                : "bg-[#FF90E8]"
           }`}
         >
-          <div className="flex items-center gap-3.5">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white shadow-sm">
-              <Award
-                className={`h-6 w-6 ${
-                  scorePercent >= 80
-                    ? "text-emerald-600"
-                    : scorePercent >= 60
-                      ? "text-amber-600"
-                      : "text-rose-600"
-                }`}
-              />
+          <div className="flex items-center gap-4">
+            <div className="flex h-12 w-12 items-center justify-center border-2 border-black bg-white shadow-[3px_3px_0px_0px_#000]">
+              <Award className="h-6 w-6 text-black" />
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider opacity-75">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-black">
                 Hasil Evaluasi Kuis
               </p>
-              <p className="text-xl font-bold">
+              <p className="text-xl font-black text-black">
                 Skor Kamu: {correctCount} / {totalQuestions} ({scorePercent}%)
               </p>
             </div>
@@ -169,7 +165,7 @@ export function QuizTab({
           <button
             type="button"
             onClick={onResetQuiz}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-xs font-semibold text-slate-800 shadow-sm ring-1 ring-slate-200 transition hover:bg-slate-50"
+            className="inline-flex items-center gap-1.5 border-2 border-black bg-white px-4 py-2 text-xs font-extrabold uppercase tracking-wide text-black shadow-[3px_3px_0px_0px_#000] transition-all hover:bg-[#F4F4F0] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             Ulangi Jawaban
@@ -179,7 +175,7 @@ export function QuizTab({
 
       {/* Daftar Kartu Soal */}
       {!isGenerating && questions.length > 0 && (
-        <div className="space-y-4">
+        <div className="space-y-5">
           {questions.map((item, qIndex) => {
             const selected = selectedAnswers[qIndex];
             const isCorrect = selected === item.answer;
@@ -187,24 +183,22 @@ export function QuizTab({
             return (
               <article
                 key={qIndex}
-                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition sm:p-6"
+                className="border-2 border-black bg-white p-5 shadow-[6px_6px_0px_0px_#000] sm:p-6"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-start gap-3">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-xs font-bold text-indigo-700">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center border-2 border-black bg-[#FFDE59] text-xs font-black text-black shadow-[2px_2px_0px_0px_#000]">
                       {qIndex + 1}
                     </span>
-                    <h3 className="text-sm font-semibold leading-relaxed text-slate-900 sm:text-base">
+                    <h3 className="text-sm font-extrabold leading-relaxed text-black sm:text-base">
                       {item.question}
                     </h3>
                   </div>
 
                   {isSubmitted && (
                     <span
-                      className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold ${
-                        isCorrect
-                          ? "bg-emerald-100 text-emerald-800"
-                          : "bg-rose-100 text-rose-800"
+                      className={`inline-flex shrink-0 items-center gap-1 border-2 border-black px-2.5 py-1 text-xs font-extrabold uppercase shadow-[2px_2px_0px_0px_#000] ${
+                        isCorrect ? "bg-[#A3E635] text-black" : "bg-[#FF6B6B] text-black"
                       }`}
                     >
                       {isCorrect ? (
@@ -222,28 +216,28 @@ export function QuizTab({
                   )}
                 </div>
 
-                <div className="mt-4 grid grid-cols-1 gap-2.5">
+                <div className="mt-4 grid grid-cols-1 gap-3">
                   {item.options.map((option, optIndex) => {
                     const isSelected = selected === option;
                     const isAnswerOption = option === item.answer;
 
                     let optionStyle =
-                      "border-slate-200 bg-slate-50/70 text-slate-700 hover:border-indigo-300 hover:bg-indigo-50/50";
+                      "border-black bg-[#FFFDF7] text-black shadow-[3px_3px_0px_0px_#000] hover:bg-[#FFDE59]/40 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none";
 
                     if (isSubmitted) {
                       if (isAnswerOption) {
                         optionStyle =
-                          "border-emerald-400 bg-emerald-50 text-emerald-900 font-medium";
+                          "border-black bg-[#A3E635] text-black font-extrabold shadow-[3px_3px_0px_0px_#000]";
                       } else if (isSelected && !isAnswerOption) {
                         optionStyle =
-                          "border-rose-400 bg-rose-50 text-rose-900";
+                          "border-black bg-[#FF6B6B] text-black font-bold shadow-[3px_3px_0px_0px_#000]";
                       } else {
                         optionStyle =
-                          "border-slate-200 bg-slate-50/40 text-slate-500";
+                          "border-black bg-[#F4F4F0] text-neutral-600";
                       }
                     } else if (isSelected) {
                       optionStyle =
-                        "border-indigo-500 bg-indigo-50 text-indigo-900 font-medium ring-2 ring-indigo-100";
+                        "border-black bg-[#60A5FA] text-black font-extrabold translate-x-[1px] translate-y-[1px] shadow-[2px_2px_0px_0px_#000]";
                     }
 
                     return (
@@ -252,14 +246,14 @@ export function QuizTab({
                         type="button"
                         disabled={isSubmitted}
                         onClick={() => onSelectAnswer(qIndex, option)}
-                        className={`flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left text-sm transition ${optionStyle}`}
+                        className={`flex w-full items-center justify-between gap-3 border-2 px-4 py-3 text-left text-sm font-semibold transition-all ${optionStyle}`}
                       >
                         <span>{option}</span>
                         {isSubmitted && isAnswerOption && (
-                          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+                          <CheckCircle2 className="h-4 w-4 shrink-0 text-black" />
                         )}
                         {isSubmitted && isSelected && !isAnswerOption && (
-                          <XCircle className="h-4 w-4 shrink-0 text-rose-600" />
+                          <XCircle className="h-4 w-4 shrink-0 text-black" />
                         )}
                       </button>
                     );
@@ -267,10 +261,8 @@ export function QuizTab({
                 </div>
 
                 {isSubmitted && (
-                  <div className="mt-4 rounded-xl border border-indigo-100 bg-indigo-50/60 px-4 py-3 text-xs leading-relaxed text-slate-700 sm:text-sm">
-                    <span className="font-semibold text-indigo-900">
-                      Pembahasan:{" "}
-                    </span>
+                  <div className="mt-4 border-2 border-black bg-[#FFDE59]/35 px-4 py-3 text-xs font-medium leading-relaxed text-black shadow-[3px_3px_0px_0px_#000] sm:text-sm">
+                    <span className="font-extrabold uppercase">Pembahasan: </span>
                     {item.explanation}
                   </div>
                 )}
@@ -279,10 +271,10 @@ export function QuizTab({
           })}
 
           {!isSubmitted && (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-sm">
-              <p className="text-sm text-slate-600">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-2 border-black bg-white px-5 py-4 shadow-[6px_6px_0px_0px_#000]">
+              <p className="text-sm font-bold text-black">
                 Terjawab{" "}
-                <span className="font-bold text-slate-900">
+                <span className="inline-block border-2 border-black bg-[#FFDE59] px-2 py-0.5 font-black">
                   {answeredCount}
                 </span>{" "}
                 dari {totalQuestions} soal
@@ -292,7 +284,7 @@ export function QuizTab({
                 type="button"
                 disabled={answeredCount === 0}
                 onClick={onCheckScore}
-                className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+                className="inline-flex items-center gap-2 border-2 border-black bg-[#A3E635] px-5 py-2.5 text-sm font-extrabold uppercase tracking-wide text-black shadow-[4px_4px_0px_0px_#000] transition-all hover:bg-[#84CC16] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:cursor-not-allowed disabled:bg-neutral-300 disabled:shadow-none"
               >
                 <ClipboardCheck className="h-4 w-4" />
                 Cek Skor & Lihat Pembahasan
